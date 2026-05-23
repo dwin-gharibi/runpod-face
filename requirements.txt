@@ -1,0 +1,7 @@
+runpod
+insightface>=0.7.3
+onnxruntime-gpu
+numpy
+Pillow
+opencv-python-headless
+requests
