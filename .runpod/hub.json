@@ -1,0 +1,57 @@
+{
+  "title": "Runpod Face (Detect · Embed · Match · Attributes)",
+  "description": "Serverless face detection, ArcFace embeddings, age/gender estimation, alignment, annotation, and pairwise matching via InsightFace. Intended for benign use cases (photo organization, account verification with consent, dedup) — not for surveillance or non-consensual identification.",
+  "type": "serverless",
+  "category": "vision",
+  "iconUrl": "https://example.com/icon.png",
+  "config": {
+    "runsOn": "GPU",
+    "containerDiskInGb": 15,
+    "presets": [
+      {
+        "name": "Fast (buffalo_s)",
+        "defaults": {
+          "FACE_MODEL_PACK": "buffalo_s",
+          "DET_SIZE": "640,640",
+          "DET_THRESH": "0.5"
+        }
+      },
+      {
+        "name": "Balanced (buffalo_l)",
+        "defaults": {
+          "FACE_MODEL_PACK": "buffalo_l",
+          "DET_SIZE": "640,640",
+          "DET_THRESH": "0.5"
+        }
+      },
+      {
+        "name": "Best (antelopev2)",
+        "defaults": {
+          "FACE_MODEL_PACK": "antelopev2",
+          "DET_SIZE": "640,640",
+          "DET_THRESH": "0.5"
+        }
+      },
+      {
+        "name": "Match Mode",
+        "defaults": {
+          "FACE_MODEL_PACK": "buffalo_l",
+          "DET_SIZE": "640,640",
+          "DET_THRESH": "0.5",
+          "MATCH_THRESHOLD": "0.4"
+        }
+      }
+    ],
+    "env": [
+      {
+        "key": "FACE_MODEL_PACK",
+        "input": {
+          "name": "Model pack",
+          "type": "string",
+          "description": "InsightFace model pack: buffalo_l (default), buffalo_m, buffalo_s, or antelopev2.",
+          "default": "buffalo_l"
+        }
+      }
+    ]
+  }
+}

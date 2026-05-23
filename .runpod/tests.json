@@ -1,0 +1,114 @@
+{
+  "tests": [
+    {
+      "name": "detect_single_portrait",
+      "input": {
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "tasks": ["detect"],
+        "model_pack": "buffalo_l",
+        "det_size": [640, 640],
+        "det_thresh": 0.5
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "detect_multi_image_batch",
+      "input": {
+        "image_urls": [
+          "https://ultralytics.com/images/zidane.jpg",
+          "https://ultralytics.com/images/bus.jpg",
+          "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Cat03.jpg/640px-Cat03.jpg"
+        ],
+        "tasks": ["detect"],
+        "model_pack": "buffalo_s"
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "attributes_age_gender",
+      "input": {
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "tasks": ["detect", "attributes"],
+        "model_pack": "buffalo_l"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "embed_and_match_pairwise",
+      "input": {
+        "image_urls": [
+          "https://ultralytics.com/images/zidane.jpg",
+          "https://ultralytics.com/images/zidane.jpg",
+          "https://ultralytics.com/images/bus.jpg"
+        ],
+        "tasks": ["detect", "embed", "match"],
+        "model_pack": "buffalo_l",
+        "match_threshold": 0.4
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "match_cross_groups",
+      "input": {
+        "images_a": [
+          "https://ultralytics.com/images/zidane.jpg"
+        ],
+        "images_b": [
+          "https://ultralytics.com/images/zidane.jpg",
+          "https://ultralytics.com/images/bus.jpg"
+        ],
+        "tasks": ["embed", "match"],
+        "match_threshold": 0.4
+      },
+      "timeout": 240000
+    },
+    {
+      "name": "annotate_output",
+      "input": {
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "tasks": ["detect", "attributes", "annotate"],
+        "model_pack": "buffalo_l"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "align_crops",
+      "input": {
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "tasks": ["detect", "align"],
+        "model_pack": "buffalo_l"
+      },
+      "timeout": 180000
+    },
+    {
+      "name": "high_precision_threshold",
+      "input": {
+        "image_url": "https://ultralytics.com/images/zidane.jpg",
+        "tasks": ["detect"],
+        "model_pack": "buffalo_l",
+        "det_thresh": 0.7
+      },
+      "timeout": 180000
+    }
+  ],
+  "config": {
+    "gpuTypeId": "NVIDIA GeForce RTX 4090",
+    "gpuCount": 1,
+    "env": [
+      {
+        "key": "FACE_MODEL_PACK",
+        "value": "buffalo_l"
+      }
+    ],
+    "allowedCudaVersions": [
+      "12.7",
+      "12.6",
+      "12.5",
+      "12.4",
+      "12.3",
+      "12.2",
+      "12.1",
+      "12.0"
+    ]
+  }
+}
